@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Surat Kecil Untuk Kamu 💌</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;600&family=Dancing+Script:wght=700&display=swap" rel="stylesheet">
 
 <style>
 *{
@@ -21,6 +21,7 @@ overflow-x:hidden;
 color:#fff;
 }
 
+/* Hero Section / Welcome Screen */
 .hero{
 height:100vh;
 display:flex;
@@ -29,17 +30,37 @@ justify-content:center;
 align-items:center;
 text-align:center;
 padding:20px;
+position: relative;
 }
 
 .hero h1{
 font-family:'Dancing Script',cursive;
-font-size:3rem;
+font-size:3.5rem;
 margin-bottom:15px;
+text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+0%, 100% { transform: translateY(0); }
+50% { transform: translateY(-10px); }
 }
 
 .hero p{
 max-width:500px;
 margin-bottom:25px;
+font-size: 1.1rem;
+}
+
+/* Container Tombol Usil */
+.btn-container {
+display: flex;
+gap: 20px;
+position: relative;
+height: 60px;
+align-items: center;
+justify-content: center;
+width: 100%;
 }
 
 .btn{
@@ -51,91 +72,153 @@ border-radius:30px;
 font-size:16px;
 font-weight:bold;
 cursor:pointer;
-box-shadow:0 4px 20px rgba(0,0,0,.2);
+box-shadow:0 4px 20px rgba(0,0,0,.15);
+transition: transform 0.2s, box-shadow 0.2s;
 }
 
+.btn:hover {
+transform: scale(1.05);
+box-shadow: 0 6px 25px rgba(255, 79, 129, 0.4);
+}
+
+#btnNo {
+position: absolute;
+background: #ff4f81;
+color: #fff;
+transition: all 0.2s ease;
+z-index: 10;
+}
+
+/* Content Section */
 .content{
 display:none;
 padding:20px;
-animation:fade 1s ease;
+animation:fade 1.2s ease;
+max-width: 700px;
+margin: 0 auto;
 }
 
 @keyframes fade{
-from{opacity:0;transform:translateY(20px);}
+from{opacity:0;transform:translateY(30px);}
 to{opacity:1;transform:translateY(0);}
 }
 
 .card{
-background:rgba(255,255,255,.15);
-backdrop-filter:blur(10px);
-padding:20px;
-border-radius:20px;
-margin-bottom:20px;
+background:rgba(255,255,255,.2);
+backdrop-filter:blur(15px);
+-webkit-backdrop-filter: blur(15px);
+padding:25px;
+border-radius:24px;
+margin-bottom:25px;
+border: 1px solid rgba(255,255,255,0.2);
+box-shadow: 0 8px 32px rgba(0,0,0,0.05);
+transition: transform 0.3s;
+}
+
+.card:hover {
+transform: translateY(-5px);
 }
 
 .card h2{
-margin-bottom:10px;
+margin-bottom:15px;
+font-family:'Dancing Script',cursive;
+font-size: 2.2rem;
+text-align: center;
 }
 
 .letter{
 line-height:1.8;
-font-size:15px;
+font-size:16px;
+background: rgba(0, 0, 0, 0.05);
+padding: 20px;
+border-radius: 15px;
+white-space: pre-line; /* Menjaga spasi teks typewriter */
 }
 
 .counter{
-font-size:20px;
+font-size:22px;
 font-weight:bold;
 text-align:center;
 margin-top:10px;
+background: #fff;
+color: #ff4f81;
+padding: 10px 20px;
+border-radius: 50px;
+display: inline-block;
+width: 100%;
+box-shadow: 0 4px 15px rgba(0,0,0,0.05);
 }
 
+/* Gallery Styling */
 .gallery{
 display:grid;
 grid-template-columns:repeat(2,1fr);
-gap:10px;
+gap:15px;
 }
 
 .gallery img{
 width:100%;
-border-radius:15px;
+height: 250px;
+border-radius:18px;
 object-fit:cover;
+border: 3px solid #fff;
+transition: transform 0.3s, rotate 0.3s;
+box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+}
+
+.gallery img:hover {
+transform: scale(1.08);
+rotate: 2deg;
 }
 
 footer{
 text-align:center;
 padding:30px;
 font-size:14px;
+opacity: 0.8;
 }
 
+/* Hati Berguguran */
 .heart{
 position:fixed;
 top:-10px;
 font-size:20px;
 animation:fall linear forwards;
 z-index:999;
+pointer-events: none;
 }
 
 @keyframes fall{
 to{
-transform:translateY(110vh);
+transform:translateY(110vh) rotate(360deg);
 opacity:0;
 }
 }
 
-iframe{
-width:100%;
-height:220px;
-border-radius:15px;
-border:none;
+.music-status {
+text-align: center;
+font-style: italic;
+font-size: 14px;
+opacity: 0.9;
+margin-top: 10px;
 }
 
 @media(max-width:600px){
 .hero h1{
 font-size:2.5rem;
 }
-
 .gallery{
 grid-template-columns:1fr;
+}
+.gallery img{
+height: 300px;
+}
+.btn-container {
+flex-direction: column;
+height: 140px;
+}
+#btnNo {
+position: absolute;
 }
 }
 </style>
@@ -143,16 +226,19 @@ grid-template-columns:1fr;
 
 <body>
 
+<audio id="musicPlayer" loop>
+<source src="Love3000.mp3" type="audio/mpeg">
+Browser kamu tidak mendukung pemutar musik.
+</audio>
+
 <div class="hero" id="hero">
 <h1>Surat Kecil Untuk Kamu 💌</h1>
+<p>Sebelum buka suratnya, Miftah mau tanya sesuatu... <br><b>Rini sayang gak sama Miftah?</b></p>
 
-<p>
-Untuk seseorang yang selalu berhasil membuat hari-hariku terasa lebih indah.
-</p>
-
-<button class="btn" onclick="openLetter()">
-💌 Buka Suratnya
-</button>
+<div class="btn-container">
+<button class="btn" id="btnYes" onclick="openLetter()">Sayang Banget! ❤️</button>
+<button class="btn" id="btnNo" onmouseover="moveButton()" onclick="moveButton()">Gak Sayang 😜</button>
+</div>
 </div>
 
 <div class="content" id="content">
@@ -164,81 +250,21 @@ Untuk seseorang yang selalu berhasil membuat hari-hariku terasa lebih indah.
 
 <div class="card">
 <h2>🎵 Lagu Kita</h2>
-
-<audio id="musicPlayer" loop>
-  <source src="Love3000.mp3" type="audio/mpeg">
-  Browser kamu tidak mendukung pemutar musik.
-</audio>
-<p style="text-align: center; font-style: italic; opacity: 0.8;">🎵 Memutar lagu romantis untukmu...</p>
+<div class="music-status">▶️ Sedang memutar lagu romantis untukmu...</div>
 </div>
 
 <div class="card">
 <h2>💌 Untuk Rini</h2>
-
-<div class="letter">
-<p>
-Hai Rini,
-<br><br>
-
-Mungkin aku bukan orang yang paling hebat dalam mengungkapkan perasaan lewat kata-kata. Tapi hari ini aku ingin mencoba menyampaikan sesuatu yang selama ini selalu ada di dalam hati.
-<br><br>
-
-Sejak tanggal <b>27 Agustus 2024</b>, hidupku berubah menjadi lebih berwarna. Ada seseorang yang hadir membawa tawa, perhatian, dan kehangatan yang tidak pernah aku bayangkan sebelumnya.
-<br><br>
-
-Terima kasih karena sudah memilih bertahan sampai hari ini.
-<br><br>
-
-Terima kasih karena selalu ada ketika hariku terasa berat.
-Terima kasih karena selalu mendengarkan cerita-ceritaku yang kadang tidak penting.
-Terima kasih karena tetap sabar menghadapi segala kurangku.
-<br><br>
-
-Aku sadar hubungan kita tidak selalu sempurna. Ada hari dimana kita tertawa bersama, ada hari dimana kita saling diam, ada hari dimana kita harus belajar memahami satu sama lain.
-<br><br>
-
-Namun dari semua hal yang sudah kita lalui, satu hal yang selalu aku syukuri adalah keberadaanmu.
-<br><br>
-
-Foto-foto yang ada di halaman ini mungkin terlihat sederhana bagi orang lain. Tapi bagiku, semuanya adalah potongan kenangan yang sangat berharga.
-<br><br>
-
-Karena kebahagiaan ternyata bukan tentang tempat yang mewah atau momen yang sempurna.
-<br><br>
-
-Kebahagiaan adalah saat aku bisa melihat senyummu.
-Kebahagiaan adalah saat kita bercanda tanpa alasan.
-Kebahagiaan adalah saat aku sadar bahwa aku memiliki seseorang yang selalu ingin aku perjuangkan.
-<br><br>
-
-Aku tidak tahu apa yang akan terjadi di masa depan.
-Tapi aku berharap masih bisa membuat banyak cerita baru bersamamu.
-Masih bisa tertawa bersama.
-Masih bisa bertumbuh bersama.
-Dan masih bisa mencintaimu dengan cara yang lebih baik setiap harinya.
-<br><br>
-
-Terima kasih sudah menjadi rumah yang selalu ingin aku tuju.
-<br><br>
-
-Aku sayang kamu, Rini. ❤️
-<br><br>
-
-— Miftah
-</p>
-</div>
+<div class="letter" id="typewriterText"></div>
 </div>
 
 <div class="card">
 <h2>📸 Kenangan Kita</h2>
-
 <div class="gallery">
-
-<img src="R1.jpeg">
-<img src="R2.jpeg">
-<img src="R3.jpeg">
-<img src="R4.jpeg">
-
+<img src="R1.jpeg" alt="Kenangan 1">
+<img src="R2.jpeg" alt="Kenangan 2">
+<img src="R3.jpeg" alt="Kenangan 3">
+<img src="R4.jpeg" alt="Kenangan 4">
 </div>
 </div>
 
@@ -249,41 +275,106 @@ Dibuat dengan ❤️ oleh Miftah untuk Rini
 </div>
 
 <script>
+// 1. Fungsi Tombol Lari / Menghindar
+function moveButton() {
+const btnNo = document.getElementById('btnNo');
+// Membatasi pergerakan tombol agar tetap di area layar terlihat
+const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 40) + 20;
+const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 40) + 20;
 
-function openLetter(){
-  // Sembunyikan hero dan tampilkan konten
-  document.getElementById('hero').style.display='none';
-  document.getElementById('content').style.display='block';
-
-  // Putar musik setelah user klik tombol
-  const music = document.getElementById('musicPlayer');
-  music.play().catch(error => {
-    console.log("Autoplay diblokir oleh browser, butuh interaksi user tambahan:", error);
-  });
+btnNo.style.position = 'fixed';
+btnNo.style.left = x + 'px';
+btnNo.style.top = y + 'px';
 }
-function updateRelationship(){
 
+// Teks Surat untuk Efek Typewriter
+const pesanSurat = `Hai Rini,
+
+Mungkin aku bukan orang yang paling hebat dalam mengungkapkan perasaan lewat kata-kata. Tapi hari ini aku ingin mencoba menyampaikan sesuatu yang selama ini selalu ada di dalam hati.
+
+Sejak tanggal 27 Agustus 2024, hidupku berubah menjadi lebih berwarna. Ada seseorang yang hadir membawa tawa, perhatian, dan kehangatan yang tidak pernah aku bayangkan sebelumnya.
+
+Terima kasih karena sudah memilih bertahan sampai hari ini.
+Terima kasih karena selalu ada ketika hariku terasa berat.
+Terima kasih karena selalu mendengarkan cerita-ceritaku yang kadang tidak penting.
+Terima kasih karena tetap sabar menghadapi segala kurangku.
+
+Aku sadar hubungan kita tidak selalu sempurna. Ada hari dimana kita tertawa bersama, ada hari dimana kita saling diam, ada hari dimana kita harus belajar memahami satu sama lain.
+
+Namun dari semua hal yang sudah kita lalui, satu hal yang selalu aku syukuri adalah keberadaanmu.
+
+Foto-foto yang ada di halaman ini mungkin terlihat sederhana bagi orang lain. Tapi bagiku, semuanya adalah potongan kenangan yang sangat berharga.
+
+Karena kebahagiaan ternyata bukan tentang tempat yang mewah atau momen yang sempurna.
+Kebahagiaan adalah saat aku bisa melihat senyummu.
+Kebahagiaan adalah saat kita bercanda tanpa alasan.
+Kebahagiaan adalah saat aku sadar bahwa aku memiliki seseorang yang selalu ingin aku perjuangkan.
+
+Aku tidak tahu apa yang akan terjadi di masa depan.
+Tapi aku berharap masih bisa membuat banyak cerita baru bersamamu.
+Masih bisa tertawa bersama.
+Masih bisa bertumbuh bersama.
+Dan masih bisa mencintaimu dengan cara yang lebih baik setiap harinya.
+
+Terima kasih sudah menjadi rumah yang selalu ingin aku tuju.
+
+Aku sayang kamu, Rini. ❤️
+
+— Miftah`;
+
+// 2. Fungsi Efek Ketikan Mesin Tik (Typewriter)
+let indexText = 0;
+function startTypewriter() {
+const container = document.getElementById('typewriterText');
+if (indexText < pesanSurat.length) {
+container.innerHTML += pesanSurat.charAt(indexText);
+indexText++;
+setTimeout(startTypewriter, 35); // Kecepatan mengetik (dalam milidetik)
+}
+}
+
+// 3. Fungsi Utama Membuka Surat
+function openLetter(){
+document.getElementById('hero').style.display='none';
+document.getElementById('content').style.display='block';
+
+// Mainkan musik
+const music = document.getElementById('musicPlayer');
+music.play().catch(error => {
+console.log("Autoplay musik diblokir browser:", error);
+});
+
+// Efek ledakan hati saat transisi klik awal
+for(let i=0; i<30; i++) {
+setTimeout(createHeart, i * 50);
+}
+
+// Mulai efek mengetik surat
+startTypewriter();
+}
+
+// 4. Hitung Hari Hubungan
+function updateRelationship(){
 const start = new Date("2024-08-27");
 const now = new Date();
-
 const diff = now - start;
-
 const days = Math.floor(diff / (1000*60*60*24));
 
 document.getElementById("relationship").innerHTML =
 "Bersama selama ❤️ " + days + " hari";
 }
-
 updateRelationship();
 
+// 5. Generator Efek Hati Jatuh
 function createHeart(){
-
 const heart = document.createElement('div');
-
 heart.classList.add('heart');
 heart.innerHTML='❤️';
 
 heart.style.left=Math.random()*100+'vw';
+// Mengacak ukuran hati biar bervariasi
+const size = Math.random() * 15 + 15;
+heart.style.fontSize = size + 'px';
 heart.style.animationDuration=(Math.random()*3+3)+'s';
 
 document.body.appendChild(heart);
@@ -291,11 +382,10 @@ document.body.appendChild(heart);
 setTimeout(()=>{
 heart.remove();
 },6000);
-
 }
 
-setInterval(createHeart,300);
-
+// Hati tetap berjatuhan pelan di background setiap 300ms
+setInterval(createHeart, 300);
 </script>
 
 </body>
