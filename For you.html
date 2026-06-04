@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surat Kecil Untuk Kamu 💌</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+overflow-x:hidden;
+color:#fff;
+}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+}
+
+.hero h1{
+font-family:'Dancing Script',cursive;
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.hero p{
+max-width:500px;
+margin-bottom:25px;
+}
+
+.btn{
+background:#fff;
+color:#ff4f81;
+padding:14px 28px;
+border:none;
+border-radius:30px;
+font-size:16px;
+font-weight:bold;
+cursor:pointer;
+box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+
+.content{
+display:none;
+padding:20px;
+animation:fade 1s ease;
+}
+
+@keyframes fade{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+.card{
+background:rgba(255,255,255,.15);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:20px;
+margin-bottom:20px;
+}
+
+.card h2{
+margin-bottom:10px;
+}
+
+.letter{
+line-height:1.8;
+font-size:15px;
+}
+
+.counter{
+font-size:20px;
+font-weight:bold;
+text-align:center;
+margin-top:10px;
+}
+
+.gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.gallery img{
+width:100%;
+border-radius:15px;
+object-fit:cover;
+}
+
+footer{
+text-align:center;
+padding:30px;
+font-size:14px;
+}
+
+.heart{
+position:fixed;
+top:-10px;
+font-size:20px;
+animation:fall linear forwards;
+z-index:999;
+}
+
+@keyframes fall{
+to{
+transform:translateY(110vh);
+opacity:0;
+}
+}
+
+iframe{
+width:100%;
+height:220px;
+border-radius:15px;
+border:none;
+}
+
+@media(max-width:600px){
+.hero h1{
+font-size:2.5rem;
+}
+
+.gallery{
+grid-template-columns:1fr;
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero" id="hero">
+<h1>Surat Kecil Untuk Kamu 💌</h1>
+
+<p>
+Untuk seseorang yang selalu berhasil membuat hari-hariku terasa lebih indah.
+</p>
+
+<button class="btn" onclick="openLetter()">
+💌 Buka Suratnya
+</button>
+</div>
+
+<div class="content" id="content">
+
+<div class="card">
+<h2>❤️ Miftah & Rini ❤️</h2>
+<div class="counter" id="relationship"></div>
+</div>
+
+<div class="card">
+<h2>🎵 Lagu Kita</h2>
+
+<audio id="musicPlayer" loop>
+  <source src="Love3000.mp3" type="audio/mpeg">
+  Browser kamu tidak mendukung pemutar musik.
+</audio>
+<p style="text-align: center; font-style: italic; opacity: 0.8;">🎵 Memutar lagu romantis untukmu...</p>
+</div>
+
+<div class="card">
+<h2>💌 Untuk Rini</h2>
+
+<div class="letter">
+<p>
+Hai Rini,
+<br><br>
+
+Mungkin aku bukan orang yang paling hebat dalam mengungkapkan perasaan lewat kata-kata. Tapi hari ini aku ingin mencoba menyampaikan sesuatu yang selama ini selalu ada di dalam hati.
+<br><br>
+
+Sejak tanggal <b>27 Agustus 2024</b>, hidupku berubah menjadi lebih berwarna. Ada seseorang yang hadir membawa tawa, perhatian, dan kehangatan yang tidak pernah aku bayangkan sebelumnya.
+<br><br>
+
+Terima kasih karena sudah memilih bertahan sampai hari ini.
+<br><br>
+
+Terima kasih karena selalu ada ketika hariku terasa berat.
+Terima kasih karena selalu mendengarkan cerita-ceritaku yang kadang tidak penting.
+Terima kasih karena tetap sabar menghadapi segala kurangku.
+<br><br>
+
+Aku sadar hubungan kita tidak selalu sempurna. Ada hari dimana kita tertawa bersama, ada hari dimana kita saling diam, ada hari dimana kita harus belajar memahami satu sama lain.
+<br><br>
+
+Namun dari semua hal yang sudah kita lalui, satu hal yang selalu aku syukuri adalah keberadaanmu.
+<br><br>
+
+Foto-foto yang ada di halaman ini mungkin terlihat sederhana bagi orang lain. Tapi bagiku, semuanya adalah potongan kenangan yang sangat berharga.
+<br><br>
+
+Karena kebahagiaan ternyata bukan tentang tempat yang mewah atau momen yang sempurna.
+<br><br>
+
+Kebahagiaan adalah saat aku bisa melihat senyummu.
+Kebahagiaan adalah saat kita bercanda tanpa alasan.
+Kebahagiaan adalah saat aku sadar bahwa aku memiliki seseorang yang selalu ingin aku perjuangkan.
+<br><br>
+
+Aku tidak tahu apa yang akan terjadi di masa depan.
+Tapi aku berharap masih bisa membuat banyak cerita baru bersamamu.
+Masih bisa tertawa bersama.
+Masih bisa bertumbuh bersama.
+Dan masih bisa mencintaimu dengan cara yang lebih baik setiap harinya.
+<br><br>
+
+Terima kasih sudah menjadi rumah yang selalu ingin aku tuju.
+<br><br>
+
+Aku sayang kamu, Rini. ❤️
+<br><br>
+
+— Miftah
+</p>
+</div>
+</div>
+
+<div class="card">
+<h2>📸 Kenangan Kita</h2>
+
+<div class="gallery">
+
+<img src="R1.jpeg">
+<img src="R2.jpeg">
+<img src="R3.jpeg">
+<img src="R4.jpeg">
+
+</div>
+</div>
+
+<footer>
+Dibuat dengan ❤️ oleh Miftah untuk Rini
+</footer>
+
+</div>
+
+<script>
+
+function openLetter(){
+  // Sembunyikan hero dan tampilkan konten
+  document.getElementById('hero').style.display='none';
+  document.getElementById('content').style.display='block';
+
+  // Putar musik setelah user klik tombol
+  const music = document.getElementById('musicPlayer');
+  music.play().catch(error => {
+    console.log("Autoplay diblokir oleh browser, butuh interaksi user tambahan:", error);
+  });
+}
+function updateRelationship(){
+
+const start = new Date("2024-08-27");
+const now = new Date();
+
+const diff = now - start;
+
+const days = Math.floor(diff / (1000*60*60*24));
+
+document.getElementById("relationship").innerHTML =
+"Bersama selama ❤️ " + days + " hari";
+}
+
+updateRelationship();
+
+function createHeart(){
+
+const heart = document.createElement('div');
+
+heart.classList.add('heart');
+heart.innerHTML='❤️';
+
+heart.style.left=Math.random()*100+'vw';
+heart.style.animationDuration=(Math.random()*3+3)+'s';
+
+document.body.appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},6000);
+
+}
+
+setInterval(createHeart,300);
+
+</script>
+
+</body>
+</html>
