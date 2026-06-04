@@ -5,23 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Surat Kecil Untuk Kamu 💌</title>
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght=300;400;600&family=Dancing+Script:wght=700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&family=Sacramento&display=swap" rel="stylesheet">
 
 <style>
+:root {
+  --pink-primary: #ff6b8b;
+  --pink-light: #ffebef;
+  --bg-gradient: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+}
+
 *{
 margin:0;
 padding:0;
 box-sizing:border-box;
-font-family:'Poppins',sans-serif;
+font-family: 'Quicksand', sans-serif;
 }
 
 body{
-background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+background: var(--bg-gradient);
 overflow-x:hidden;
-color:#fff;
+color: #4a4a4a;
+min-height: 100vh;
 }
 
-/* Hero Section / Welcome Screen */
+/* 1. QUIZ SCREEN (HERO) */
 .hero{
 height:100vh;
 display:flex;
@@ -31,154 +38,193 @@ align-items:center;
 text-align:center;
 padding:20px;
 position: relative;
-}
-
-.hero h1{
-font-family:'Dancing Script',cursive;
-font-size:3.5rem;
-margin-bottom:15px;
-text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
-animation: float 3s ease-in-out infinite;
-}
-
-@keyframes float {
-0%, 100% { transform: translateY(0); }
-50% { transform: translateY(-10px); }
-}
-
-.hero p{
-max-width:500px;
-margin-bottom:25px;
-font-size: 1.1rem;
-}
-
-/* Container Tombol Usil */
-.btn-container {
-display: flex;
-gap: 20px;
-position: relative;
-height: 60px;
-align-items: center;
-justify-content: center;
-width: 100%;
-}
-
-.btn{
-background:#fff;
-color:#ff4f81;
-padding:14px 28px;
-border:none;
-border-radius:30px;
-font-size:16px;
-font-weight:bold;
-cursor:pointer;
-box-shadow:0 4px 20px rgba(0,0,0,.15);
-transition: transform 0.2s, box-shadow 0.2s;
-}
-
-.btn:hover {
-transform: scale(1.05);
-box-shadow: 0 6px 25px rgba(255, 79, 129, 0.4);
-}
-
-#btnNo {
-position: absolute;
-background: #ff4f81;
-color: #fff;
-transition: all 0.2s ease;
 z-index: 10;
 }
 
-/* Content Section */
-.content{
-display:none;
-padding:20px;
-animation:fade 1.2s ease;
-max-width: 700px;
-margin: 0 auto;
+.quiz-box {
+background: rgba(255, 255, 255, 0.7);
+backdrop-filter: blur(10px);
+padding: 40px 30px;
+border-radius: 30px;
+box-shadow: 0 20px 40px rgba(255, 107, 139, 0.15);
+border: 2px solid #fff;
+max-width: 450px;
+width: 100%;
+transform: scale(1);
+transition: all 0.3s ease;
 }
 
-@keyframes fade{
-from{opacity:0;transform:translateY(30px);}
-to{opacity:1;transform:translateY(0);}
+.hero h1{
+font-family: 'Sacramento', cursive;
+font-size: 3.5rem;
+color: var(--pink-primary);
+margin-bottom: 10px;
+font-weight: bold;
+}
+
+.hero p{
+margin-bottom: 30px;
+font-size: 1.1rem;
+line-height: 1.5;
+font-weight: 600;
+}
+
+.btn-container {
+display: flex;
+gap: 15px;
+justify-content: center;
+align-items: center;
+position: relative;
+height: 50px;
+}
+
+.btn{
+background: var(--pink-primary);
+color: #fff;
+padding: 12px 28px;
+border: none;
+border-radius: 50px;
+font-size: 16px;
+font-weight: 700;
+cursor:pointer;
+box-shadow: 0 8px 15px rgba(255, 107, 139, 0.3);
+transition: all 0.2s ease;
+}
+
+.btn:hover {
+transform: translateY(-3px) scale(1.03);
+box-shadow: 0 12px 20px rgba(255, 107, 139, 0.4);
+}
+
+#btnNo {
+background: #fff;
+color: var(--pink-primary);
+border: 2px solid var(--pink-primary);
+box-shadow: 0 8px 15px rgba(0, 0, 0, 0.05);
+z-index: 100;
+}
+
+/* 2. MAIN CONTENT SCREEN */
+.content{
+display:none;
+padding: 30px 20px;
+max-width: 650px;
+margin: 0 auto;
+animation: fadeInUp 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(50px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .card{
-background:rgba(255,255,255,.2);
-backdrop-filter:blur(15px);
+background: rgba(255, 255, 255, 0.65);
+backdrop-filter: blur(15px);
 -webkit-backdrop-filter: blur(15px);
-padding:25px;
-border-radius:24px;
-margin-bottom:25px;
-border: 1px solid rgba(255,255,255,0.2);
-box-shadow: 0 8px 32px rgba(0,0,0,0.05);
-transition: transform 0.3s;
-}
-
-.card:hover {
-transform: translateY(-5px);
-}
-
-.card h2{
-margin-bottom:15px;
-font-family:'Dancing Script',cursive;
-font-size: 2.2rem;
+padding: 30px 25px;
+border-radius: 24px;
+margin-bottom: 30px;
+border: 1px solid rgba(255,255,255,0.4);
+box-shadow: 0 15px 35px rgba(255, 107, 139, 0.08);
 text-align: center;
 }
 
-.letter{
-line-height:1.8;
-font-size:16px;
-background: rgba(0, 0, 0, 0.05);
-padding: 20px;
-border-radius: 15px;
-white-space: pre-line; /* Menjaga spasi teks typewriter */
+.card h2{
+margin-bottom: 20px;
+font-family: 'Sacramento', cursive;
+font-size: 3rem;
+color: var(--pink-primary);
+font-weight: bold;
 }
 
+/* Counter & Music Status */
 .counter{
-font-size:22px;
-font-weight:bold;
-text-align:center;
-margin-top:10px;
-background: #fff;
-color: #ff4f81;
-padding: 10px 20px;
+font-size: 20px;
+font-weight: 700;
+color: #fff;
+background: var(--pink-primary);
+padding: 12px 25px;
 border-radius: 50px;
 display: inline-block;
-width: 100%;
-box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+box-shadow: 0 5px 15px rgba(255, 107, 139, 0.3);
 }
 
-/* Gallery Styling */
+.music-status {
+font-style: italic;
+font-size: 14px;
+color: #7a7a7a;
+display: flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+}
+
+/* Letter Polaroid/Paper Style */
+.letter{
+line-height: 1.8;
+font-size: 16px;
+text-align: left;
+background: #fff;
+padding: 30px;
+border-radius: 16px;
+color: #5a5a5a;
+box-shadow: inset 0 0 20px rgba(0,0,0,0.02), 0 4px 10px rgba(0,0,0,0.02);
+white-space: pre-line;
+position: relative;
+}
+
+/* Polaroid Gallery */
 .gallery{
-display:grid;
-grid-template-columns:repeat(2,1fr);
-gap:15px;
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 25px;
+padding: 10px 0;
 }
 
-.gallery img{
-width:100%;
-height: 250px;
-border-radius:18px;
-object-fit:cover;
-border: 3px solid #fff;
-transition: transform 0.3s, rotate 0.3s;
-box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+.polaroid {
+background: #fff;
+padding: 12px 12px 25px 12px;
+box-shadow: 0 10px 20px rgba(0,0,0,0.08);
+border-radius: 4px;
+transition: all 0.3s ease;
 }
 
-.gallery img:hover {
-transform: scale(1.08);
-rotate: 2deg;
+.polaroid img {
+width: 100%;
+height: 200px;
+object-fit: cover;
+border-radius: 2px;
+margin-bottom: 12px;
+}
+
+.polaroid p {
+font-family: 'Sacramento', cursive;
+font-size: 1.6rem;
+color: #555;
+font-weight: bold;
+}
+
+/* Kasih rotasi acak biar kaya foto berantakan estetik */
+.polaroid:nth-child(even) { transform: rotate(3deg); }
+.polaroid:nth-child(odd) { transform: rotate(-3deg); }
+.polaroid:nth-child(3) { transform: rotate(2deg); }
+
+.polaroid:hover {
+transform: scale(1.1) rotate(0deg) translateY(-10px);
+box-shadow: 0 20px 35px rgba(255, 107, 139, 0.2);
+z-index: 5;
 }
 
 footer{
 text-align:center;
-padding:30px;
+padding:20px;
 font-size:14px;
-opacity: 0.8;
+color: #8a8a8a;
+font-weight: 600;
 }
 
-/* Hati Berguguran */
+/* Floating Hearts */
 .heart{
 position:fixed;
 top:-10px;
@@ -195,99 +241,98 @@ opacity:0;
 }
 }
 
-.music-status {
-text-align: center;
-font-style: italic;
-font-size: 14px;
-opacity: 0.9;
-margin-top: 10px;
-}
-
 @media(max-width:600px){
-.hero h1{
-font-size:2.5rem;
-}
-.gallery{
-grid-template-columns:1fr;
-}
-.gallery img{
-height: 300px;
-}
-.btn-container {
-flex-direction: column;
-height: 140px;
-}
-#btnNo {
-position: absolute;
-}
+.hero h1 { font-size: 2.8rem; }
+.gallery{ grid-template-columns: 1fr; gap: 20px; }
+.polaroid img { height: 260px; }
 }
 </style>
 </head>
 
 <body>
 
+<!-- Elemen Audio Musik -->
 <audio id="musicPlayer" loop>
 <source src="Love3000.mp3" type="audio/mpeg">
-Browser kamu tidak mendukung pemutar musik.
 </audio>
 
+<!-- 1. Tampilan Pertanyaan (Quiz Screen) -->
 <div class="hero" id="hero">
-<h1>Surat Kecil Untuk Kamu 💌</h1>
-<p>Sebelum buka suratnya, Miftah mau tanya sesuatu... <br><b>Rini sayang gak sama Miftah?</b></p>
-
-<div class="btn-container">
-<button class="btn" id="btnYes" onclick="openLetter()">Sayang Banget! ❤️</button>
-<button class="btn" id="btnNo" onmouseover="moveButton()" onclick="moveButton()">Gak Sayang 😜</button>
+  <div class="quiz-box">
+    <h1>Hai Rini ✨</h1>
+    <p>Sebelum buka suratnya, Miftah mau nanya satu hal penting nih... <br><br><strong>Rini sayang gak sama Miftah?</strong></p>
+    
+    <div class="btn-container">
+      <button class="btn" id="btnYes" onclick="openLetter()">Sayang Banget! ❤️</button>
+      <button class="btn" id="btnNo" onmouseover="moveButton()" onclick="moveButton()">Gak Sayang 😜</button>
+    </div>
+  </div>
 </div>
-</div>
 
+<!-- 2. Tampilan Konten Utama (Akan Muncul Setelah Klik) -->
 <div class="content" id="content">
 
-<div class="card">
-<h2>❤️ Miftah & Rini ❤️</h2>
-<div class="counter" id="relationship"></div>
-</div>
+  <div class="card">
+    <h2>Miftah & Rini</h2>
+    <div class="counter" id="relationship"></div>
+  </div>
 
-<div class="card">
-<h2>🎵 Lagu Kita</h2>
-<div class="music-status">▶️ Sedang memutar lagu romantis untukmu...</div>
-</div>
+  <div class="card">
+    <h2>🎵 Lagu Kita</h2>
+    <div class="music-status">
+      <span>❤️</span> Memutar <b>Love 3000</b> untuk nemenin kamu baca...
+    </div>
+  </div>
 
-<div class="card">
-<h2>💌 Untuk Rini</h2>
-<div class="letter" id="typewriterText"></div>
-</div>
+  <div class="card">
+    <h2>Surat Untukmu</h2>
+    <div class="letter" id="typewriterText"></div>
+  </div>
 
-<div class="card">
-<h2>📸 Kenangan Kita</h2>
-<div class="gallery">
-<img src="R1.jpeg" alt="Kenangan 1">
-<img src="R2.jpeg" alt="Kenangan 2">
-<img src="R3.jpeg" alt="Kenangan 3">
-<img src="R4.jpeg" alt="Kenangan 4">
-</div>
-</div>
+  <div class="card">
+    <h2>📸 Kenangan Kita</h2>
+    <div class="gallery">
+      <div class="polaroid">
+        <img src="R1.jpeg" alt="Momen 1">
+        <p>Bahagia ❤️</p>
+      </div>
+      <div class="polaroid">
+        <img src="R2.jpeg" alt="Momen 2">
+        <p>Senyumanmu ✨</p>
+      </div>
+      <div class="polaroid">
+        <img src="R3.jpeg" alt="Momen 3">
+        <p>Bersamamu 🌸</p>
+      </div>
+      <div class="polaroid">
+        <img src="R4.jpeg" alt="Momen 4">
+        <p>Selamanya 🔒</p>
+      </div>
+    </div>
+  </div>
 
-<footer>
-Dibuat dengan ❤️ oleh Miftah untuk Rini
-</footer>
+  <footer>
+    Dibuat dengan segenap ❤️ oleh Miftah
+  </footer>
 
 </div>
 
 <script>
-// 1. Fungsi Tombol Lari / Menghindar
+// 1. Logika Tombol Lari Lebih Responsif
 function moveButton() {
-const btnNo = document.getElementById('btnNo');
-// Membatasi pergerakan tombol agar tetap di area layar terlihat
-const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - 40) + 20;
-const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - 40) + 20;
-
-btnNo.style.position = 'fixed';
-btnNo.style.left = x + 'px';
-btnNo.style.top = y + 'px';
+  const btnNo = document.getElementById('btnNo');
+  
+  // Mengacak posisi tombol di sekitar area layar agar tidak terlempar keluar browser
+  const padding = 50;
+  const x = Math.random() * (window.innerWidth - btnNo.offsetWidth - padding * 2) + padding;
+  const y = Math.random() * (window.innerHeight - btnNo.offsetHeight - padding * 2) + padding;
+  
+  btnNo.style.position = 'fixed';
+  btnNo.style.left = x + 'px';
+  btnNo.style.top = y + 'px';
 }
 
-// Teks Surat untuk Efek Typewriter
+// Konten teks surat mesin tik
 const pesanSurat = `Hai Rini,
 
 Mungkin aku bukan orang yang paling hebat dalam mengungkapkan perasaan lewat kata-kata. Tapi hari ini aku ingin mencoba menyampaikan sesuatu yang selama ini selalu ada di dalam hati.
@@ -322,70 +367,66 @@ Aku sayang kamu, Rini. ❤️
 
 — Miftah`;
 
-// 2. Fungsi Efek Ketikan Mesin Tik (Typewriter)
+// 2. Efek Typewriter
 let indexText = 0;
 function startTypewriter() {
-const container = document.getElementById('typewriterText');
-if (indexText < pesanSurat.length) {
-container.innerHTML += pesanSurat.charAt(indexText);
-indexText++;
-setTimeout(startTypewriter, 35); // Kecepatan mengetik (dalam milidetik)
-}
+  const container = document.getElementById('typewriterText');
+  if (indexText < pesanSurat.length) {
+    container.innerHTML += pesanSurat.charAt(indexText);
+    indexText++;
+    setTimeout(startTypewriter, 30); // Kecepatan ngetik teks
+  }
 }
 
-// 3. Fungsi Utama Membuka Surat
+// 3. Trigger Buka Surat & Ledakan Hati
 function openLetter(){
-document.getElementById('hero').style.display='none';
-document.getElementById('content').style.display='block';
+  document.getElementById('hero').style.display='none';
+  document.getElementById('content').style.display='block';
 
-// Mainkan musik
-const music = document.getElementById('musicPlayer');
-music.play().catch(error => {
-console.log("Autoplay musik diblokir browser:", error);
-});
+  // Play audio
+  const music = document.getElementById('musicPlayer');
+  music.play().catch(e => console.log("Autoplay ditolak:", e));
 
-// Efek ledakan hati saat transisi klik awal
-for(let i=0; i<30; i++) {
-setTimeout(createHeart, i * 50);
+  // Efek ledakan partikel hati secara masif pas di klik
+  for(let i=0; i<40; i++) {
+    setTimeout(createHeart, i * 40);
+  }
+
+  // Jalankan ketikan surat
+  startTypewriter();
 }
 
-// Mulai efek mengetik surat
-startTypewriter();
-}
-
-// 4. Hitung Hari Hubungan
+// 4. Hitung Hari
 function updateRelationship(){
-const start = new Date("2024-08-27");
-const now = new Date();
-const diff = now - start;
-const days = Math.floor(diff / (1000*60*60*24));
-
-document.getElementById("relationship").innerHTML =
-"Bersama selama ❤️ " + days + " hari";
+  const start = new Date("2024-08-27");
+  const now = new Date();
+  const diff = now - start;
+  const days = Math.floor(diff / (1000*60*60*24));
+  document.getElementById("relationship").innerHTML = "Sudah ❤️ " + days + " Hari Bersama";
 }
 updateRelationship();
 
-// 5. Generator Efek Hati Jatuh
+// 5. Rain/Burst Heart Generator
 function createHeart(){
-const heart = document.createElement('div');
-heart.classList.add('heart');
-heart.innerHTML='❤️';
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  
+  // Variasi emoji hati biar lucu
+  const heartTypes = ['❤️', '💖', '💝', '✨'];
+  heart.innerHTML = heartTypes[Math.floor(Math.random() * heartTypes.length)];
 
-heart.style.left=Math.random()*100+'vw';
-// Mengacak ukuran hati biar bervariasi
-const size = Math.random() * 15 + 15;
-heart.style.fontSize = size + 'px';
-heart.style.animationDuration=(Math.random()*3+3)+'s';
+  heart.style.left = Math.random() * 100 + 'vw';
+  const size = Math.random() * 15 + 15;
+  heart.style.fontSize = size + 'px';
+  heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+  heart.style.opacity = Math.random() * 0.5 + 0.5;
 
-document.body.appendChild(heart);
-
-setTimeout(()=>{
-heart.remove();
-},6000);
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
 }
 
-// Hati tetap berjatuhan pelan di background setiap 300ms
-setInterval(createHeart, 300);
+// Jalankan hujan hati tipis-tipis di background
+setInterval(createHeart, 400);
 </script>
 
 </body>
